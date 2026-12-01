@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>nSTS עבר ל־nstsapp.com</title>
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://www.nstsapp.com/">
+<!-- Fallback for browsers without JavaScript: go after 1 second. -->
+<meta http-equiv="refresh" content="1; url=https://www.nstsapp.com/">
+<script>
+  // The tracker moved to https://www.nstsapp.com (2026-12-01).
+  // Remove the old offline worker and its caches first (at most 400 ms),
+  // so an installed copy stops showing the old app, then go.
+  (function () {
+    var target = "https://www.nstsapp.com/";
+    var go = function () { location.replace(target); };
+    var tasks = [];
+    try {
+      if ("serviceWorker" in navigator) {
+        tasks.push(navigator.serviceWorker.getRegistrations().then(function (regs) {
+          return Promise.all(regs.map(function (r) { return r.unregister(); }));
+        }));
+      }
+      if (window.caches) {
+        tasks.push(caches.keys().then(function (keys) {
+          return Promise.all(keys.map(function (k) { return caches.delete(k); }));
+        }));
+      }
+    } catch (e) {}
+    Promise.race([Promise.all(tasks), new Promise(function (r) { setTimeout(r, 400); })]).then(go, go);
+  })();
+</script>
+<style>
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background: #111715; color: #e6ece9; text-align: center; padding: 16px; box-sizing: border-box; }
+  a { color: #43c2a2; }
+  p { margin: 0.4em 0; }
+  .en { color: #9aa8a2; font-size: 0.9em; }
+</style>
+</head>
+<body>
+  <main>
+    <p>מעקב הלימודים עבר ל־<a href="https://www.nstsapp.com/">www.nstsapp.com</a>.</p>
+    <p>מעבירים אתכם לשם…</p>
+    <p class="en" lang="en" dir="ltr">The study tracker has moved to <a href="https://www.nstsapp.com/">www.nstsapp.com</a>.</p>
+  </main>
+</body>
+</html>

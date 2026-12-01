@@ -1,5 +1,13 @@
 # 🏥 מעקב סיעוד המבוגר
 
+> **הפרויקט עבר ל־[www.nstsapp.com](https://www.nstsapp.com/)** (1 בדצמבר 2026). כל עמוד באתר הזה מעביר לשם, ו־service worker הישן מסיר את עצמו. הקוד והתוכן נשארים בהיסטוריה של המאגר.
+>
+> **This project moved to [www.nstsapp.com](https://www.nstsapp.com/)** (December 1, 2026). Every page on this site redirects there, and the old service worker removes itself. The code and content stay in this repository's history.
+>
+> לשינוי עמוד ההעברה: ערכו את `tools/redirect.html` והעתיקו אותו ל־`index.html`, `404.html` ולכל `study-tools/*.html`. `npm test` בודק שכל העמודים מעבירים.
+
+---
+
 דשבורד לימוד אינטראקטיבי לקורס סיעוד המבוגר — אייכילוב שיינברון, תשפ"ו.
 
 > **התחלה מהירה:** [rafimichaeli.github.io/nursing-study-tracker](https://rafimichaeli.github.io/nursing-study-tracker/) — עובד גם מהטלפון. לחלופין, פתח את `index.html` מקומית. אין צורך בהתקנה.
