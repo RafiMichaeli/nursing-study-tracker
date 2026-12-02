@@ -25,7 +25,9 @@ for (const required of ['index.html', '404.html']) {
 for (const file of pages) {
   const html = fs.readFileSync(file, 'utf8');
   const name = path.relative(root, file);
-  assert(html.includes(`<meta http-equiv="refresh" content="1; url=${TARGET}">`), `${name}: no meta refresh to ${TARGET}`);
+  assert(html.includes(`<meta http-equiv="refresh" content="2; url=${TARGET}">`), `${name}: no meta refresh to ${TARGET} after 2 seconds`);
+  // The notice stays up 2 seconds so it can be read; the cleanup still gets at most 400 ms of that.
+  assert(html.includes('Promise.all([Promise.race([Promise.all(tasks), wait(400)]), wait(2000)]).then(go, go);'), `${name}: script must wait 2 seconds before going`);
   assert(html.includes('location.replace(target)') && html.includes(`var target = "${TARGET}"`), `${name}: no script redirect`);
   assert(html.includes(`<link rel="canonical" href="${TARGET}">`), `${name}: no canonical link`);
   assert(html.includes(`<a href="${TARGET}">`), `${name}: no visible link`);
