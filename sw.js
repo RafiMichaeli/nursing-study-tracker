@@ -1,53 +1,16 @@
-// sw.js — service worker: network-first with cache fallback.
-// Online → always the freshest deploy (no cache-version bookkeeping needed).
-// Offline → last-seen copy of everything, including CDN assets (fonts, Chart.js).
-const CACHE = 'nursing-tracker-v1';
-
-const SHELL = [
-  './',
-  './index.html',
-  './styles.css',
-  './schedule.css',
-  './i18n.js',
-  './app.js',
-  './data.js',
-  './links.js',
-  './schedule.js',
-  './manifest.webmanifest',
-  './icons/icon-192.png',
-  './icons/icon-512.png',
-];
-
-self.addEventListener('install', (e) => {
-  e.waitUntil(
-    caches.open(CACHE)
-      .then((c) => c.addAll(SHELL))
-      .then(() => self.skipWaiting())
-  );
-});
+// sw.js — retired (2026-12-01). The tracker moved to https://www.nstsapp.com.
+//
+// A browser that installed the old worker fetches this file on its next
+// update check, installs it and activates it at once. It deletes every
+// cache, unregisters itself and reloads open tabs, which then get the
+// redirect page from the network. It has no fetch handler, so it never
+// serves anything.
+self.addEventListener('install', () => self.skipWaiting());
 
 self.addEventListener('activate', (e) => {
-  e.waitUntil(
-    caches.keys()
-      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k))))
-      .then(() => self.clients.claim())
-  );
-});
-
-self.addEventListener('fetch', (e) => {
-  if (e.request.method !== 'GET') return;
-  e.respondWith(
-    fetch(e.request)
-      .then((res) => {
-        // Cache successful (incl. opaque CDN) responses for offline use
-        const copy = res.clone();
-        caches.open(CACHE).then((c) => c.put(e.request, copy)).catch(() => {});
-        return res;
-      })
-      .catch(() =>
-        caches.match(e.request, { ignoreSearch: true }).then(
-          (hit) => hit || (e.request.mode === 'navigate' ? caches.match('./index.html') : Response.error())
-        )
-      )
-  );
+  e.waitUntil((async () => {
+    for (const k of await caches.keys()) await caches.delete(k);
+    await self.registration.unregister();
+    for (const c of await self.clients.matchAll({ type: 'window' })) c.navigate(c.url);
+  })());
 });
